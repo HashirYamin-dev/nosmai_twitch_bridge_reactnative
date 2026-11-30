@@ -1,0 +1,12 @@
+{
+  "NOSMAI_LICENSE_KEY": "",
+  "NOSMAI_IOS_LICENSE_KEY": "",
+  "TWITCH_STREAM_KEY": "",
+  "TWITCH_CHANNEL": "",
+  "TWITCH_WHIP_URL": "https://g.webrtc.live-video.net:4443/v2/offer",
+  "TWITCH_MAX_BITRATE_KBPS": "",
+  "TWITCH_SCALE_DOWN": "",
+  "AUTO_START": "",
+  "AUTO_STOP_AFTER": "",
+  "AUTO_ROLE": ""
+}

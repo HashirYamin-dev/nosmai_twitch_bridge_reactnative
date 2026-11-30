@@ -1,0 +1,25 @@
+{
+  "name": "react-native-nosmai-webrtc-bridge",
+  "version": "1.0.0",
+  "description": "Send Nosmai-processed camera video (beauty, filters, AR, backgrounds) over a WebRTC peer connection from React Native.",
+  "main": "src/index.ts",
+  "react-native": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src",
+    "android",
+    "ios",
+    "react-native-nosmai-webrtc-bridge.podspec",
+    "README.md"
+  ],
+  "license": "SEE LICENSE IN README.md",
+  "peerDependencies": {
+    "react": ">=19.1.0",
+    "react-native": ">=0.81.5",
+    "@nosmai/react-native-effects-sdk": "^2.0.1",
+    "react-native-webrtc": "^155.0.1"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

@@ -1,0 +1,68 @@
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+def nosmaiSdkVersion = "3.0.7"
+
+def safeExtGet(prop, fallback) {
+    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+android {
+    namespace = "com.nosmai.webrtc_bridge"
+    compileSdk = safeExtGet("compileSdkVersion", 36)
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+
+    defaultConfig {
+        // The Nosmai GPU path needs OpenGL ES 3.
+        minSdk = Math.max(24, safeExtGet("minSdkVersion", 24) as int)
+        consumerProguardFiles "consumer-rules.pro"
+    }
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+dependencies {
+    implementation "com.facebook.react:react-android"
+    // react-native-webrtc (autolinked): a project dependency, so the app has ONE
+    // copy of WebRTC.
+    implementation project(":react-native-webrtc")
+    // The app packages ONE copy of the Nosmai runtime (through @nosmai/react-native-effects-sdk);
+    // this module only compiles against it.
+    compileOnly "com.nosmai:nosmai-sdk:${nosmaiSdkVersion}@aar"
+}
+
+// Registered for every project, so the app and this module resolve the Nosmai AAR (served from its
+// GitHub release) regardless of evaluation order.
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        if (findByName("nosmaiWebRTCBridgeSdk") == null) {
+            ivy {
+                name = "nosmaiWebRTCBridgeSdk"
+                url = uri("https://github.com/nosmai/nosmai_effects_sdk_android/releases/download")
+                patternLayout {
+                    artifact("v[revision]/[artifact]-[revision].[ext]")
+                }
+                metadataSources {
+                    artifact()
+                }
+                content {
+                    includeModule("com.nosmai", "nosmai-sdk")
+                }
+            }
+        }
+    }
+}
